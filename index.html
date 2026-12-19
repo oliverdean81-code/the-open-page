@@ -219,9 +219,18 @@ nav a.literature-nav-button,nav a.literature-nav-button:link,nav a.literature-na
 </head>
 <body>
 
-<header>
-  <div class="logo">THE OPEN PAGE</div>
- <nav id="main-navigation">
+<header class="home-header">
+  <div class="home-header-top">
+    <div class="logo">THE OPEN PAGE</div>
+    <details class="mobile-login-menu">
+      <summary>Log in</summary>
+      <div class="mobile-login-links">
+        <a href="teacher.html">Teacher Dashboard</a>
+        <a href="student.html">Student Login</a>
+      </div>
+    </details>
+  </div>
+  <nav id="main-navigation" aria-label="Main navigation">
   <a href="#home">Home</a>
   <a href="literature-news-courses.html" class="literature-nav-button">Literature &amp; News Courses</a>
   <a href="specialist-courses.html" class="specialist-nav-button">Specialist Course Library</a>
@@ -633,6 +642,48 @@ img,video,iframe{max-width:100%}
   .card,.course,.level,.panel,.lesson{padding:15px!important}
 }
 .mobile-menu-toggle{display:none}
+
+/* Mobile sign-in is independent of the collapsible main navigation. */
+.home-header .mobile-login-menu{display:none}
+@media(max-width:750px){
+  .home-header .home-header-top{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;width:100%;max-width:460px;min-width:0
+  }
+  .home-header .logo{color:var(--cream);font-size:clamp(17px,5vw,23px);letter-spacing:1px;text-align:left;line-height:1.2}
+  .home-header .mobile-login-menu{display:block;position:relative;flex-shrink:0;text-align:left;z-index:5}
+  .mobile-login-menu summary{
+    list-style:none;display:flex;align-items:center;justify-content:center;gap:7px;
+    min-height:44px;padding:9px 15px;border-radius:4px;
+    background:var(--gold);color:#26352d;font:700 15px/1.25 Arial,sans-serif;cursor:pointer;white-space:nowrap
+  }
+  .mobile-login-menu summary::-webkit-details-marker{display:none}
+  .mobile-login-menu summary::after{content:"▾";font-size:14px}
+  .mobile-login-menu[open] summary::after{content:"▴"}
+  .mobile-login-menu summary:focus-visible,.mobile-login-links a:focus-visible,
+  #main-navigation .mobile-menu-toggle:focus-visible{outline:3px solid #ddc99d;outline-offset:3px}
+  .mobile-login-links{
+    position:absolute;right:0;top:calc(100% + 8px);min-width:190px;
+    max-width:calc(100vw - 32px);padding:6px;background:#fffdf8;
+    border:1px solid #ddd8cc;border-radius:5px;box-shadow:0 6px 18px rgba(38,53,45,.22)
+  }
+  .mobile-login-links a{
+    display:flex;align-items:center;min-height:44px;padding:10px 12px;
+    color:var(--green);text-decoration:none;font:600 15px/1.3 Arial,sans-serif;
+    border-radius:3px
+  }
+  .mobile-login-links a:hover,.mobile-login-links a:focus-visible{background:var(--cream)}
+  .mobile-login-links a+a{border-top:1px solid #e8e2d6}
+  #main-navigation{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;width:100%;margin:0 auto}
+  #main-navigation a{margin:0!important;padding:8px 10px;max-width:100%;font-size:14px;line-height:1.35}
+  #main-navigation a:nth-of-type(n+4){display:none}
+  #main-navigation.open a:nth-of-type(n+4){display:inline-block}
+  #main-navigation .mobile-menu-toggle{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;
+    padding:9px 15px;border:1px solid #ddc99d;border-radius:4px;
+    background:transparent;color:#fffdf8;font:600 15px Arial,sans-serif;cursor:pointer
+  }
+}
 </style>
 </head>
 <body>
